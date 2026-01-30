@@ -1,0 +1,36 @@
+{
+  "timeframe": {
+    "start": "2024-06-01",
+    "end": "2024-12-31"
+  },
+  "timeout_s": 20,
+  "cruise_lines": [
+    {
+      "name": "Example Cruise",
+      "url_template": "https://example.com/cruises?start={start}&end={end}",
+      "pagination": {
+        "page_param": "page",
+        "start": 1,
+        "end": 1
+      },
+      "selectors": {
+        "listings_selector": ".sailing-card",
+        "fields": {
+          "sailing_date": {
+            "selector": ".sailing-date",
+            "attr": "text",
+            "date_format": "%b %d, %Y"
+          },
+          "room_category": {
+            "selector": ".room-category",
+            "attr": "text"
+          },
+          "price": {
+            "selector": ".price",
+            "attr": "text"
+          }
+        }
+      }
+    }
+  ]
+}
